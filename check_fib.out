@@ -1,0 +1,5 @@
+boundary labellings: 256, total dimension 7985
+max |B_p^2 - B_p|  3.33e-16
+max |B_p - B_p^*|  0.00e+00
+max |[B_A, B_B]|   1.04e-16
+max |trace - sector formula| over x and T  2.84e-14

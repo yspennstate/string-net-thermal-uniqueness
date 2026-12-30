@@ -1,0 +1,856 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\qtr}{\operatorname{qtr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\nt}[1]{\phantomsection\label{n:#1}}
+\newcommand{\pg}[1]{\hyperref[n:#1]{p.~\pageref*{n:#1}}}
+
+\title{\bfseries Every string-net model has exactly one thermal state at every temperature}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{26 December 2026}
+
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Every string-net model has exactly one thermal state at every temperature},pdfauthor={Yitzchak Shmalo}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider the string-net models of Levin and Wen on the square lattice, built from an arbitrary unitary fusion
+category, on the Hilbert space in which the two ends of every edge carry the same label, with any uniformly bounded family of
+plaquette terms as the Hamiltonian. We prove that for every inverse temperature there is exactly one
+Kubo--Martin--Schwinger (KMS) state, that is, one equilibrium state of the infinite system. It is obtained by
+weighting the trace of the quasi-local algebra with the Boltzmann factor of any square which contains the support of
+the observable in its interior, with no limit to be taken, so observables in disjoint squares are uncorrelated. The
+operators which commute with the action of the boundary of a square form the endomorphism algebra of a tensor power
+in the Drinfeld centre, on which the trace is multiplicative, and uniqueness follows from the characters of the
+fusion ring of the centre. These also show that the law of the charge on the boundary of a square has, as the square grows, the
+same limit at every finite temperature.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+The string-net models of Levin and Wen \cite{LW05} attach to a unitary fusion category $\cC$ a Hamiltonian made of
+commuting local terms whose excitations are anyons of the Drinfeld centre $\cZ(\cC)$. In infinite volume the ground
+states and their superselection sectors have been studied by Bols and Kj{\ae}r \cite{BK25}, and the boundary algebras
+of the models by Jones, Naaijkens, Penneys and Wallick \cite{JNPW23}. At positive temperature, partition functions on
+closed surfaces were computed by Vidal \cite{Vid22} and studied further in \cite{RFSV24}, and Hastings showed that
+two-dimensional commuting projector models have no topological order at positive temperature, in the sense that local
+circuits prepare their thermal states \cite{Has11}. The equilibrium states of the infinite system are the KMS states
+\cite{BR97}. For Kitaev's quantum double models, in which both kinds of constraints may be violated at a finite energy,
+it is known that there is only one of them at every temperature: Alicki, Fannes and Horodecki gave strong evidence for
+the toric code \cite{AFH07}, Polo Ojito and Prodan proved it for all abelian groups \cite{PP26}, and \cite{Shm26a}
+proves it for all finite groups. For these models the Davies generators have a spectral gap which does not vanish
+in the thermodynamic limit \cite{LPP23}. Whether uniqueness holds for Levin--Wen models and twisted quantum doubles was
+left open \cite[Section~8, Problem~1]{Shm26a}: the proof there averages over all unitaries of two edges and tells
+the charges of a square apart by projections which come from the action of the group, and a general fusion category
+has no such action.
+
+We answer the question for the string-net model of every unitary fusion category, when the two ends of every edge are
+required to carry the same label. In particular this covers the categories $\mathrm{Vec}_G^\omega$, whose anyons are those of the
+twisted quantum doubles $D^\omega(G)$ \cite{DPR}. Let $\tr$ be the tracial state of the quasi-local algebra and $H_R$
+the sum of the plaquette terms inside a square $R$. We prove that there is exactly one KMS state at inverse temperature
+$\beta$, and that
+\begin{equation}\label{eq:intro}
+  \omega_\beta(a)=\frac{\tr\big(e^{-\beta H_R}a\big)}{\tr\big(e^{-\beta H_R}\big)}
+\end{equation}
+for every observable $a$ supported in the interior of $R$ (\cref{thm:main}). Nothing has to be sent to infinity.
+
+The proof compares what happens inside a square with what can be seen on its boundary, as Cha, Naaijkens and
+Nachtergaele did for the ground states of the abelian quantum double models \cite{CNN18}. Kirillov's description of
+string nets on surfaces with boundary \cite{Kir11} shows that the operators on a square with $N$ faces which commute
+with everything done at its boundary form $\End_{\cZ(\cC)}(P^{\otimes N})$, where $P$ is the object of the centre
+induced from the unit of $\cC$. The plaquette terms act on the single factors, and the trace is the categorical trace,
+which is multiplicative. That gives existence. A KMS state restricted to this algebra is a mixture of one Gibbs state
+for every charge which the boundary can carry. The characters of the fusion ring of $\cZ(\cC)$ separate these Gibbs
+states from their common limit, and all but the characters which cannot see the difference decay exponentially in
+the number of faces (\cref{sec:unique}).
+
+Two consequences deserve to be stated. Observables in disjoint squares are uncorrelated at every temperature, and in
+the Levin--Wen model the plaquettes are excited independently (\cref{cor:flux}). And the probability that the charge on the
+boundary of a large square is $b$ tends to $d_b^2/\dim\cK$, where $\cK$ is the fusion subcategory of $\cZ(\cC)$
+generated by the excitations of single faces, at every finite temperature alike (\cref{prop:charge}); at zero
+temperature the ground states remember their charge \cite{CNN18,BK25}.
+
+\section{The models and the result}\label{sec:model}
+\paragraph{The lattice.}
+\phantomsection\label{n:0}Let $\cC$ be a unitary fusion category, \phantomsection\label{n:1}$\Irr\cC$ a set of representatives of its simple objects, \phantomsection\label{n:2}$d_s$
+the dimension of $s$ and \phantomsection\label{n:3}$D^2=\sum_sd_s^2$. We orient the edges of $\ZZ^2$ to the right and upwards. A
+\emph{labelling} gives every edge a simple object. \phantomsection\label{n:vx}At a vertex with left edge $s_1$, lower edge $s_2$, upper edge $s_3$ and
+right edge $s_4$ the local space is $\Hom_\cC(s_1\otimes s_2,s_3\otimes s_4)$ (\cref{fig:vertex}), with the inner product of
+\cite{BK25}, for which the recoupling moves are unitary. \phantomsection\label{n:4}For a finite set $R$ of vertices let $\partial R$ be
+the set of edges with exactly one end in $R$, and for a labelling $x$ of $\partial R$ let \phantomsection\label{n:5}$\cH_R(x)$ be the sum,
+over all labellings of the edges with both ends in $R$, of the tensor products of the local spaces of the vertices of
+$R$. This is the space of the model of \cite{BK25} on which the two ends of every edge carry the same label; on a
+trivalent lattice it is the string-net space of \cite{LW05}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.2,>={Stealth[length=2mm]}]
+  \draw[->,thick] (-1.3,0) -- (-0.1,0) node[midway,above] {$s_1$};
+  \draw[->,thick] (0,-1.3) -- (0,-0.1) node[midway,right] {$s_2$};
+  \draw[->,thick] (0,0.1) -- (0,1.3) node[midway,right] {$s_3$};
+  \draw[->,thick] (0.1,0) -- (1.3,0) node[midway,above] {$s_4$};
+  \fill (0,0) circle (2.5pt);
+  \node[right] at (1.9,0) {$\xi\in\Hom_\cC(s_1\otimes s_2,\;s_3\otimes s_4)$};
+\end{tikzpicture}
+\caption{The labels around a vertex and the vector at it.}\label{fig:vertex}
+\end{figure}
+
+\paragraph{The algebra.}
+\phantomsection\label{n:6}Let $\cA_R=\bigoplus_x B(\cH_R(x))$; its elements do not change the labels on $\partial R$. If $R\subset R'$ then
+$\cH_{R'}(x')=\bigoplus_x\cH_R(x)\otimes\cH_{R'\setminus R}(x,x')$, where the second factor belongs to the remaining
+edges and vertices, and $a\mapsto\bigoplus_xa_x\otimes1$ embeds $\cA_R$ into $\cA_{R'}$. The quasi-local algebra
+\phantomsection\label{n:7}$\cA$ is the norm closure of the union. Write \phantomsection\label{n:8}$d_x=\prod_{e\in\partial R}d_{x(e)}$ and
+\[
+  \tr_R(a)=\frac{\sum_xd_x\Tr a_x}{\sum_xd_x\dim\cH_R(x)} .
+\]
+
+\begin{lemma}\label{lem:trace}
+For squares the states $\tr_R$ are compatible with the embeddings, so there is a tracial state \phantomsection\label{n:9}$\tr$ on $\cA$
+which restricts to them.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:49}In the fusion ring with real coefficients put $r=\sum_ud_uu$. Then $zr=rz=d_zr$ for every label $z$, and $r^2=D^2r$. So
+if $k\ge1$ of the edges at a vertex carry new labels, the sum over these of the product of their dimensions times the
+dimension of the local space is $D^{2(k-1)}$ times the product of the dimensions of the other labels. For a finite set
+\phantomsection\label{n:50}$S\supset R$ of vertices and a labelling $y$ of $\partial S$ let $m_S(x,y)$ be the number of states of the edges and
+vertices of $S$ outside $R$ with these labels. Take $R\subset R'$ and add the vertices of $R'\setminus R$ to $R$ one at
+a time, nearest to $R$ first (\cref{fig:order}). Every vertex which is added has an edge leading away from $R$, to a vertex not yet added,
+so $k\ge1$, and by induction $\sum_yd_ym_S(x,y)$ is $d_x$ times a number which does not depend on $x$. For $S=R'$ this
+is the compatibility.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_order.tex}
+\caption{The proof of \cref{lem:trace}. The four black vertices form $R$; the other vertices of a larger square are
+added in the order of the numbers in the circles, nearest to $R$ first. The red number beside a vertex counts its
+edges which get new labels when it is added, and is never zero.}\label{fig:order}
+\end{figure}
+
+\paragraph{Squares.}
+\phantomsection\label{n:10}A \emph{square} $R$ of side $n$ is the set of vertices of an $n\times n$ block of faces; it has \phantomsection\label{n:11}$N=n^2$
+faces. \phantomsection\label{n:12}Its interior $R^\circ$ consists of the vertices which are not on its boundary circuit
+(\cref{fig:squares}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \foreach \i in {1,...,6} {\draw[gray] (\i,0.3) -- (\i,6.7); \draw[gray] (0.3,\i) -- (6.7,\i);}
+  \fill[blue!12] (1,1) rectangle (6,6);
+  \foreach \i in {1,...,6} {\draw (\i,1) -- (\i,6); \draw (1,\i) -- (6,\i);}
+  \draw[very thick,blue] (1,1) rectangle (6,6);
+  \foreach \i in {1,...,6} {\draw[very thick,red] (\i,1) -- (\i,0.3); \draw[very thick,red] (\i,6) -- (\i,6.7);
+    \draw[very thick,red] (1,\i) -- (0.3,\i); \draw[very thick,red] (6,\i) -- (6.7,\i);}
+  \foreach \i in {2,...,5} \foreach \j in {2,...,5} {\fill (\i,\j) circle (2.6pt);}
+  \node[right] at (7.4,5) {boundary circuit of $R$};
+  \node[right,red] at (7.4,4) {the edges $\partial R$};
+  \node[right] at (7.4,3) {dots: the interior $R^\circ$};
+  \node[right] at (7.4,2) {$n=5$, $N=25$};
+\end{tikzpicture}
+\caption{A square of side five.}\label{fig:squares}
+\end{figure}
+
+\paragraph{The Hamiltonians.}
+\phantomsection\label{n:13}For a face $f$ and $s\in\Irr\cC$ let $B_f^s$ be the operator of \cite{LW05,BK25} which lays a loop labelled
+$s$ inside $f$ and absorbs it into the sides of $f$ (\cref{fig:loop}). Operators at different faces commute, and the
+$B_f^s$ at one face span an algebra isomorphic to the fusion algebra of $\cC$. \phantomsection\label{n:14}Let $h_f=h_f^*$ lie in it, with
+$\sup_f\|h_f\|<\infty$. The Levin--Wen Hamiltonian is $h_f=1-B_f$ with the projection
+\phantomsection\label{n:15}$B_f=D^{-2}\sum_sd_sB_f^s$. \phantomsection\label{n:16}Let $H_R=\sum_{f\subset R}h_f$ be the sum over the faces of $R$. The dynamics
+\phantomsection\label{n:17}$\alpha_t$ of $\cA$ is given by $\alpha_t(a)=e^{itH_{R'}}ae^{-itH_{R'}}$ for every square $R'$ which contains all
+faces meeting the support of $a$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.5]
+  \draw[thick] (0,0) rectangle (1.6,1.6);
+  \foreach \p/\q in {0/0,1.6/0,0/1.6,1.6/1.6} {\fill (\p,\q) circle (1.6pt);}
+  \draw[thick] (0,0) -- (-0.4,0) (0,0) -- (0,-0.4) (1.6,0) -- (2,0) (1.6,0) -- (1.6,-0.4)
+    (0,1.6) -- (-0.4,1.6) (0,1.6) -- (0,2) (1.6,1.6) -- (2,1.6) (1.6,1.6) -- (1.6,2);
+  \draw[very thick,red] (0.8,0.8) circle (0.48);
+  \node[red] at (0.8,0.8) {$s$};
+  \node at (2.55,0.8) {$=\ \sum$};
+  \begin{scope}[shift={(3.5,0)}]
+    \draw[very thick,red] (0,0) rectangle (1.6,1.6);
+    \foreach \p/\q in {0/0,1.6/0,0/1.6,1.6/1.6} {\fill (\p,\q) circle (1.6pt);}
+    \draw[thick] (0,0) -- (-0.4,0) (0,0) -- (0,-0.4) (1.6,0) -- (2,0) (1.6,0) -- (1.6,-0.4)
+      (0,1.6) -- (-0.4,1.6) (0,1.6) -- (0,2) (1.6,1.6) -- (2,1.6) (1.6,1.6) -- (1.6,2);
+    \node[red] at (0.8,0.8) {new labels};
+  \end{scope}
+\end{tikzpicture}
+\caption{A plaquette operator: the loop is absorbed into the four sides.}\label{fig:loop}
+\end{figure}
+
+\phantomsection\label{n:18}A state $\omega$ of $\cA$ is a \emph{$\beta$-KMS state} if $\omega(a\,\alpha_{i\beta}(b))=\omega(ba)$ for all local
+$a,b$ \cite[Section~5.3]{BR97}.
+
+\begin{theorem}\label{thm:main}
+Let $\cC$ be a unitary fusion category, $(h_f)$ as above and $\beta\in\RR$. There is exactly one $\beta$-KMS state
+\phantomsection\label{n:19}$\omega_\beta$, and \eqref{eq:intro} holds for every square $R$ and every $a\in\cA_{R^\circ}$.
+\end{theorem}
+
+\begin{corollary}\label{cor:product}
+If $R_1,R_2$ are disjoint squares and $a_i\in\cA_{R_i^\circ}$ then $\omega_\beta(a_1a_2)=\omega_\beta(a_1)\,\omega_\beta(a_2)$.
+\end{corollary}
+
+\begin{corollary}\label{cor:flux}
+\phantomsection\label{n:51}For the Levin--Wen Hamiltonian and any finite set $T$ of faces,
+\[
+  \omega_\beta\Big(\prod_{f\in T}B_f\Big)=\Big(\frac{e^\beta}{e^\beta+D^2-1}\Big)^{|T|}.
+\]
+\end{corollary}
+
+\section{A square and the Drinfeld centre}\label{sec:centre}
+\phantomsection\label{n:20}Let $\cZ=\cZ(\cC)$ be the Drinfeld centre, a semisimple braided category \cite{Mug03}, \phantomsection\label{n:21}$F:\cZ\to\cC$ the
+functor which forgets the half-braiding and \phantomsection\label{n:22}$I:\cC\to\cZ$ its adjoint, so that $FI(V)=\bigoplus_ss\otimes
+V\otimes s^*$ \cite[Theorem~8.2]{Kir11}. \phantomsection\label{n:23}Put $P=I(\one)$; it has dimension $D^2$ and contains the unit of $\cZ$
+exactly once. Let $R$ be a square and \phantomsection\label{n:24}$x_\otimes$ the tensor product of the labels of $\partial R$ in their
+cyclic order, dualised on the edges which point into $R$.
+
+\begin{lemma}\label{lem:space}
+There are isomorphisms $\cH_R(x)\cong\Hom_\cC\big(x_\otimes,F(P^{\otimes N})\big)\cong
+\Hom_\cZ\big(I(x_\otimes),P^{\otimes N}\big)$ under which gluing a string net on an annulus to the outer side of $R$
+becomes composition with a morphism $I(x'_\otimes)\to I(x_\otimes)$.
+\end{lemma}
+\begin{proof}
+$\cH_R(x)$ is the space of string nets on the disc with one hole for every face of $R$, with boundary value $x$
+\cite{LW05,Kir11}. Split every vertex into two trivalent ones. Recoupling moves (\cref{fig:move}) turn the resulting graph, one edge at
+a time and by unitary maps, into a tree with the legs $\partial R$ which carries one loop round every hole
+(\cref{fig:flower}). If the loop round $f$ is labelled $s_f$, the labellings form
+$\Hom_\cC\big(x_\otimes,\bigotimes_f s_f\otimes s_f^*\big)$, and summing over the $s_f$ gives
+$\Hom_\cC(x_\otimes,FP^{\otimes N})$, which is $\Hom_\cZ(I(x_\otimes),P^{\otimes N})$ by adjunction. For the second
+statement, by \cite[Theorem~6.4]{Kir11} the category of boundary values on a circle is equivalent to $\cZ$, the boundary
+value $x$ going to $I(x_\otimes)$ and the circle without marked points to $P$, and its morphisms are the string nets on
+annuli. By \cite[Theorem~7.3]{Kir11} the string nets on the disc with holes form the space which the Turaev--Viro theory
+of $\cC$ attaches to it. For a sphere with $k$ holes coloured by $Y_1,\dots,Y_k$ that space is
+$\Hom_\cZ(\one,Y_1\otimes\dots\otimes Y_k)$ \cite[Example~8.6]{BalK10}, and gluing along circles
+\cite[Theorem~8.4]{BalK10} becomes composition of morphisms.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \draw[gray,dashed] (1.5,1.5) circle (2.25);
+  \foreach \i in {0,1,2,3} {\draw[thick] (\i,0) -- (\i,3); \draw[thick] (0,\i) -- (3,\i);}
+  \foreach \i in {0,1,2,3} {\draw[thick] (\i,0) -- (\i,-0.45) (\i,3) -- (\i,3.45) (0,\i) -- (-0.45,\i) (3,\i) -- (3.45,\i);}
+  \foreach \i in {0.5,1.5,2.5} \foreach \j in {0.5,1.5,2.5} {\draw[fill=white] (\i,\j) circle (0.18);}
+  \node at (4.6,1.5) {\Large$\cong$};
+  \begin{scope}[shift={(8.2,1.5)}]
+    \draw[gray,dashed] (0,0) circle (2.25);
+    \foreach \a in {0,40,...,320} {
+      \draw[thick] (0,0) -- (\a:1.15);
+      \draw[thick] (\a:1.45) circle (0.3);
+      \draw[fill=white] (\a:1.45) circle (0.14);}
+    \foreach \a in {20,110,200,290} {\draw[thick] (0,0) -- (\a:2.25);}
+    \fill (0,0) circle (2.5pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: the square of side three as the spine of a disc with nine holes. Right: after recoupling, a tree with
+one loop round every hole; only some of the legs are drawn.}\label{fig:flower}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[thick] (0,0) node[below] {$s_1$} -- (0.5,0.9) (1,0) node[below] {$s_2$} -- (0.5,0.9)
+    (0.5,0.9) -- node[left] {$s$} (1,1.8) (2,0) node[below] {$s_3$} -- (1,1.8) (1,1.8) -- (1,2.6) node[above] {$s_4$};
+  \fill (0.5,0.9) circle (1.8pt) (1,1.8) circle (1.8pt);
+  \node at (3.2,1.3) {$\displaystyle=\ \sum_u$};
+  \begin{scope}[shift={(4.4,0)}]
+    \draw[thick] (0,0) node[below] {$s_1$} -- (1,1.8) (1,0) node[below] {$s_2$} -- (1.5,0.9) (2,0) node[below] {$s_3$} -- (1.5,0.9)
+      (1.5,0.9) -- node[right] {$u$} (1,1.8) (1,1.8) -- (1,2.6) node[above] {$s_4$};
+    \fill (1.5,0.9) circle (1.8pt) (1,1.8) circle (1.8pt);
+  \end{scope}
+\end{tikzpicture}
+\caption{A recoupling move. The tree with inner label $s$ is a sum over $u$ of the trees with inner label $u$; the
+coefficients, which are not drawn, form a unitary matrix \cite{BK25}.}\label{fig:move}
+\end{figure}
+
+\phantomsection\label{n:25}Let $S_R=\End_\cZ(P^{\otimes N})$. It acts on $\bigoplus_x\cH_R(x)=\bigoplus_x\Hom_\cZ(I(x_\otimes),P^{\otimes N})$
+by composition on the other side.
+
+\begin{lemma}\label{lem:commutant}
+$S_R$ is the algebra of all operators on $\bigoplus_x\cH_R(x)$ which commute with the action \phantomsection\label{n:26}$\cT$ of the
+boundary, that is, with all composition maps of \cref{lem:space}. In particular $S_R\subset\cA_R$.
+\end{lemma}
+\begin{proof}
+The object $G=\bigoplus_xI(x_\otimes)$ contains every simple object $b$ of $\cZ$, since
+$\Hom_\cZ(I(x_\otimes),b)=\Hom_\cC(x_\otimes,Fb)$ and the $x_\otimes$ contain every simple object of $\cC$. Now $\cT$
+is the action of $\End_\cZ(G)$ on $\Hom_\cZ(G,P^{\otimes N})$, and in a semisimple category the commutant of this action
+is $\End_\cZ(P^{\otimes N})$. The projections onto the single $x$ belong to $\cT$. The adjoint of the gluing of a string net on an annulus is, up to
+the normalisation of the inner product, the gluing of the reflected net, since the recoupling moves are unitary; so
+$\cT$ is closed under adjoints and $S_R$ is a $C^*$-algebra.
+\end{proof}
+
+So \phantomsection\label{n:27}$\bigoplus_x\cH_R(x)=\bigoplus_bM_b\otimes V_b$ with $b\in\Irr\cZ$, $M_b=\bigoplus_x\Hom_\cC(x_\otimes,Fb)$
+and $V_b=\Hom_\cZ(b,P^{\otimes N})$: the boundary acts on $M_b$ and $S_R=\bigoplus_bB(V_b)$ (\cref{fig:sectors}). We
+\phantomsection\label{n:52}call $b$ the \emph{charge} on the boundary.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95]
+  \foreach \k in {1,...,6} {\draw[thick] (\k,0) node[below] {$P$} -- (3.5,2.2);}
+  \draw[very thick] (3.5,2.2) -- (3.5,3.3) node[midway,right] {$b$};
+  \fill (3.5,2.2) circle (2.5pt);
+  \draw[very thick,red] (3.5,3.3) -- (2.3,4.4) (3.5,3.3) -- (3.1,4.4) (3.5,3.3) -- (3.9,4.4) (3.5,3.3) -- (4.7,4.4);
+  \fill[red] (3.5,3.3) circle (2.5pt);
+  \node[red] at (3.5,4.7) {$x$: the labels of $\partial R$};
+  \node[right] at (7,1.2) {$V_b$: how the $N$ faces fuse to $b$};
+  \node[right,red] at (7,3.8) {$M_b$: how $b$ ends on the boundary};
+\end{tikzpicture}
+\caption{The space of a square. Plaquette terms act on the legs below, the boundary acts above.}\label{fig:sectors}
+\end{figure}
+
+\begin{lemma}\label{lem:local}
+\textup{(a)} $\cA_{R^\circ}\subset S_R$.
+\textup{(b)} For a face $f$ of $R$ one has $h_f\in S_R$, and $h_f$ is a self-adjoint element of $\End_\cZ(P)$ acting on the
+factor of $P^{\otimes N}$ which belongs to $f$.
+\end{lemma}
+\begin{proof}
+(a) An element of $\cT$ is realised on the lattice by pushing the string net on the annulus onto the boundary circuit of
+$R$ and removing it by recoupling, as for a plaquette operator. This changes only the labels of the circuit and of
+$\partial R$ and the vectors at the vertices of the circuit. An element of $\cA_{R^\circ}$ changes only labels and vectors
+inside $R^\circ$, depending on the labels of $\partial R^\circ$, which the former does not touch. So they commute
+(\cref{fig:supports}).
+
+(b) The endomorphisms of the circle without marked points are the string nets on an annulus without legs; the loops
+labelled by $s\in\Irr\cC$ form a basis of them \cite[Theorem~6.4]{Kir11}. So $\End_\cZ(P)$ is spanned by the loops
+round one hole, which are the $B_f^s$, and a loop round the hole $f$ acts on the factor of $f$.
+
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \foreach \i in {1,...,6} {\draw[very thick,red] (\i,1) -- (\i,0.35) (\i,6) -- (\i,6.65) (1,\i) -- (0.35,\i) (6,\i) -- (6.65,\i);}
+  \foreach \j in {2,...,5} {\draw[gray] (1,\j) -- (2,\j) (5,\j) -- (6,\j) (\j,1) -- (\j,2) (\j,5) -- (\j,6);}
+  \foreach \j in {2,...,5} {\draw[very thick,blue] (2,\j) -- (5,\j) (\j,2) -- (\j,5);}
+  \draw[very thick,red] (1,1) rectangle (6,6);
+  \foreach \i in {1,...,6} {\fill[red] (\i,1) circle (2.6pt) (\i,6) circle (2.6pt) (1,\i) circle (2.6pt) (6,\i) circle (2.6pt);}
+  \foreach \i in {2,...,5} \foreach \j in {2,...,5} {\fill[blue] (\i,\j) circle (2.6pt);}
+  \node[right,blue] at (7.3,4.6) {changed by $\mathcal A_{R^\circ}$};
+  \node[right,red] at (7.3,3.5) {changed by the boundary action};
+  \node[right,gray] at (7.3,2.4) {changed by neither};
+\end{tikzpicture}
+\caption{Why $\cA_{R^\circ}$ commutes with the action of the boundary: the labels and vectors which each
+of them changes. The elements of $\cA_{R^\circ}$ depend on the grey labels and do not change them.}\label{fig:supports}
+\end{figure}
+
+\begin{lemma}\label{lem:nest}
+Let $R\subset R'^\circ$ be squares with $N$ and $N'$ faces and $M=N'-N$ (\cref{fig:nest}). The tree of \cref{lem:space}
+can be chosen so
+that $P^{\otimes N'}=P^{\otimes N}\otimes P^{\otimes M}$ with the faces of $R$ first, and then the embedding
+$\cA_R\to\cA_{R'}$ restricted to $S_R$ is $a\mapsto a\otimes1$. Moreover $e^{-\beta H_{R'}}=e^{-\beta H_R}\otimes g$
+where \phantomsection\label{n:29}$g\in\End_\cZ(P^{\otimes M})$ is the product of $e^{-\beta h_f}$ over the faces of $R'$ which are not in $R$.
+\end{lemma}
+\begin{proof}
+The disc of $R'$ is the disc of $R$ with an annulus with $M$ holes glued around it. A state of the disc of $R$ is a
+morphism $u:I(x_\otimes)\to P^{\otimes N}$, a state of the annulus with inner labels $x$ and outer labels $y$ is a
+morphism $v:I(y_\otimes)\to I(x_\otimes)\otimes P^{\otimes M}$, and gluing them gives $(u\otimes1)\circ v$ (\cref{fig:glue}). So
+$a\in S_R$, which replaces $u$ by $a\circ u$, acts on the glued state as $a\otimes1$. The formula for the exponential
+follows from \cref{lem:local}(b) applied to $R'$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.55]
+  \fill[orange!20] (0,0) rectangle (8,8);
+  \fill[blue!20] (2,2) rectangle (6,6);
+  \foreach \i in {0,...,8} {\draw[gray] (\i,0) -- (\i,8); \draw[gray] (0,\i) -- (8,\i);}
+  \draw[very thick,blue] (2,2) rectangle (6,6);
+  \draw[very thick] (0,0) rectangle (8,8);
+  \node[fill=blue!20,inner sep=1pt] at (4,4) {$R$};
+  \node[fill=orange!20,inner sep=1pt] at (1,7) {$R'$};
+  \node[right] at (8.6,5) {blue: the $N$ faces of $R$};
+  \node[right] at (8.6,3) {orange: the other $M$ faces};
+\end{tikzpicture}
+\caption{Nested squares.}\label{fig:nest}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (0,0) rectangle (3,0.8); \node at (1.5,0.4) {$v$};
+  \draw[thick] (1.5,-0.9) -- node[right] {$I(y_\otimes)$} (1.5,0);
+  \draw[thick] (0,1.8) rectangle (1.4,2.6); \node at (0.7,2.2) {$u$};
+  \draw[thick] (0,3.6) rectangle (1.4,4.4); \node at (0.7,4) {$a$};
+  \draw[thick] (0.7,0.8) -- node[left] {$I(x_\otimes)$} (0.7,1.8);
+  \draw[thick] (0.7,2.6) -- node[left] {$P^{\otimes N}$} (0.7,3.6);
+  \draw[thick] (0.7,4.4) -- node[left] {$P^{\otimes N}$} (0.7,5.3);
+  \draw[thick] (2.3,0.8) -- node[right] {$P^{\otimes M}$} (2.3,5.3);
+  \node[right] at (4.2,0.4) {the annulus};
+  \node[right] at (4.2,2.2) {the disc of $R$};
+  \node[right] at (4.2,4) {an element $a\in S_R$};
+\end{tikzpicture}
+\caption{Gluing the annulus to the disc of $R$, read from the bottom: the state of the larger square is
+$(u\otimes1)\circ v$, and $a\in S_R$ composes with $u$ alone, so it acts as $a\otimes1$.}\label{fig:glue}
+\end{figure}
+
+\begin{lemma}\label{lem:outside}
+For a face $f'$ which is not a face of $R$ the operator $h_{f'}$ commutes with $S_R$.
+\end{lemma}
+\begin{proof}
+Take a square $R'$ which contains $f'$ and has $R$ in its interior. By \cref{lem:nest} an element of $S_R$ is
+$a\otimes1$ on $P^{\otimes N}\otimes P^{\otimes M}$, and by \cref{lem:local}(b) $h_{f'}$ acts on one of the factors of
+$P^{\otimes M}$.
+\end{proof}
+
+\phantomsection\label{n:30}For $f\in\End_\cZ(Q)$ let $\qtr(f)=\sum_{b\in\Irr\cZ}d_b\Tr_{\Hom_\cZ(b,Q)}(f)$, the categorical trace of $\cZ$. It is multiplicative, $\qtr(f\otimes f')=\qtr(f)\qtr(f')$ (\cref{sec:unique}).
+
+\begin{lemma}\label{lem:qtr}
+For $f\in S_R$ one has $\tr(f)=\qtr(f)/\qtr(1)$, and $\qtr(1)=D^{2N}$.
+\end{lemma}
+\begin{proof}
+By the decomposition above, $\sum_xd_x\Tr_{\cH_R(x)}f=\sum_b\big(\sum_xd_x\dim\Hom_\cC(x_\otimes,Fb)\big)\Tr_{V_b}f$.
+With $m$ edges in $\partial R$, the rules of fusion give $\sum_xd_x\dim\Hom_\cC(x_\otimes,Fb)=D^{2(m-1)}d_b$.
+\end{proof}
+
+\section{The thermal state}\label{sec:exist}
+\begin{proof}[Proof of existence in \cref{thm:main}]
+For a square $R$ define $\omega_R(f)=\qtr(e^{-\beta H_R}f)/\qtr(e^{-\beta H_R})$ on $S_R$. This is a state, and by
+\cref{lem:qtr} it is $\tr(e^{-\beta H_R}f)/\tr(e^{-\beta H_R})$. Let $R\subset R'^\circ$. By \cref{lem:nest} and
+multiplicativity (\cref{fig:multiply}),
+\[
+  \omega_{R'}(f)=\frac{\qtr\big(e^{-\beta H_R}f\otimes g\big)}{\qtr\big(e^{-\beta H_R}\otimes g\big)}
+  =\frac{\qtr(e^{-\beta H_R}f)\,\qtr(g)}{\qtr(e^{-\beta H_R})\,\qtr(g)}=\omega_R(f).
+\]
+Every local operator lies in $\cA_{R^\circ}\subset S_R$ for all large $R$ (\cref{lem:local}(a)), so there is a state
+$\omega_\beta$ of $\cA$ which agrees with every $\omega_R$ on $S_R$. It satisfies \eqref{eq:intro}. For local $a,b$
+choose $R$ so large that $a,b$ and all faces which meet their supports lie in $R^\circ$. Then $a,b\in S_R$,
+$\alpha_{i\beta}(b)=e^{-\beta H_R}be^{\beta H_R}$, and the trace gives
+$\tr\big(e^{-\beta H_R}a\,e^{-\beta H_R}b\,e^{\beta H_R}\big)=\tr\big(a\,e^{-\beta H_R}b\big)=\tr\big(e^{-\beta H_R}ba\big)$,
+which is the KMS condition.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick] (0,0) rectangle (1.5,0.9); \node at (0.75,0.45) {$e^{-\beta H_R}f$};
+  \draw[thick] (2,0) rectangle (3.5,0.9); \node at (2.75,0.45) {$g$};
+  \draw[thick] (0.75,0.9) to[out=90,in=90,looseness=1.2] (-0.6,0.9) -- (-0.6,0) to[out=-90,in=-90,looseness=1.2] (0.75,0);
+  \draw[thick] (2.75,0.9) to[out=90,in=90,looseness=1.2] (4.1,0.9) -- (4.1,0) to[out=-90,in=-90,looseness=1.2] (2.75,0);
+  \node at (5.2,0.45) {$=$};
+  \node[right] at (5.8,0.45) {$\qtr(e^{-\beta H_R}f)\cdot\qtr(g)$};
+\end{tikzpicture}
+\caption{The closure of two morphisms side by side is the product of their closures.}\label{fig:multiply}
+\end{figure}
+
+\begin{proof}[Proof of \cref{cor:product,cor:flux}]
+Take a square $R$ with $R_1,R_2$ in its interior and a tree which keeps the faces of $R_1$ and those of $R_2$ together
+(\cref{fig:two}).
+Then $a_1a_2$ is $a_1\otimes a_2\otimes1$ and $e^{-\beta H_R}$ is a tensor product in the same order, so
+$\omega_\beta(a_1a_2)$ factorises. For the second, $B_f$ is the projection of the factor $P$ of $f$ onto the unit of
+$\cZ$, so $e^{-\beta(1-B_f)}=e^{-\beta}(1+(e^\beta-1)B_f)$ and on $P$
+\[
+  \qtr\big(e^{-\beta(1-B_f)}\big)=e^{-\beta}(D^2+e^\beta-1),\qquad \qtr\big(e^{-\beta(1-B_f)}B_f\big)=1 .\qedhere
+\]
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \draw[thick] (0,0) rectangle (5,4); \node at (0.35,3.65) {$R$};
+  \draw[thick,fill=blue!15] (0.5,0.5) rectangle (2.2,2.2); \node at (1.35,1.35) {$R_1$};
+  \draw[thick,fill=orange!25] (2.8,1.8) rectangle (4.5,3.5); \node at (3.65,2.65) {$R_2$};
+  \begin{scope}[shift={(6.6,0)}]
+    \draw[very thick] (3,3.2) -- (3,4);
+    \foreach \x/\c in {0.8/blue,3/orange,5.2/gray} {\draw[thick] (\x,1.3) -- (3,3.2);
+      \foreach \d in {-0.6,-0.2,0.2,0.6} {\draw[thick,\c] (\x+\d,0.3) -- (\x,1.3);}
+      \fill (\x,1.3) circle (2pt);}
+    \fill (3,3.2) circle (2.4pt);
+    \node[draw,fill=white] at (1.68,2.0) {$a_1$};
+    \node[draw,fill=white] at (3,2.0) {$a_2$};
+    \node[font=\footnotesize] at (0.6,-0.1) {faces of $R_1$}; \node[font=\footnotesize] at (3,-0.1) {faces of $R_2$}; \node[font=\footnotesize] at (5.4,-0.1) {other faces};
+  \end{scope}
+\end{tikzpicture}
+\caption{Left: disjoint squares $R_1,R_2$ inside a square $R$. Right: a tree for $R$ which keeps the faces of
+each together, so that $a_1$ and $a_2$ act on separate branches.}\label{fig:two}
+\end{figure}
+
+\section{Uniqueness}\label{sec:unique}
+\phantomsection\label{n:31}Let $K_0$ be the fusion ring of $\cZ$. It is commutative because $\cZ$ is braided. The multiplications by the
+simple objects are commuting operators on the space with basis $\Irr\cZ$, the adjoint of multiplication by $b$ being
+multiplication by $b^*$; diagonalising them together shows that $K_0$ has as many \emph{characters}
+\phantomsection\label{n:32}$\chi:K_0\to\mathbb C$ as $\cZ$ has simple objects and that
+\begin{equation}\label{eq:orth}
+  \sum_\chi\frac{\overline{\chi(b)}\,\chi(c)}{n_\chi}=\delta_{bc},\qquad n_\chi=\sum_b|\chi(b)|^2
+\end{equation}
+\cite{Mug03}. \phantomsection\label{n:33}The dimension $d$ is one of the characters and $|\chi(b)|\le d_b$ for all of them. For
+$f\in\End_\cZ(Q)$ put \phantomsection\label{n:34}$\chi(f)=\sum_c\chi(c)\Tr_{\Hom_\cZ(c,Q)}(f)$. Since
+\[
+  \Hom_\cZ(c,Q\otimes Q')=\bigoplus_{a,b}\Hom_\cZ(a,Q)\otimes\Hom_\cZ(b,Q')\otimes\Hom_\cZ(c,a\otimes b),
+\]
+and $f\otimes f'$ acts on the first two factors, $\chi(f\otimes f')=\chi(f)\,\chi(f')$. Moreover $d(f)=\qtr(f)$, and
+\eqref{eq:orth} gives
+\begin{equation}\label{eq:fourier}
+  \Tr_{\Hom_\cZ(b,Q)}(f)=\sum_\chi\frac{\overline{\chi(b)}\,\chi(f)}{n_\chi}.
+\end{equation}
+
+The charge on the boundary of $R$ is what its faces fuse to. The faces between a small square and a large one take a
+random walk on the fusion rules of $\cZ$, which forgets where it started; so what is seen outside says almost nothing
+about the inside. The characters make this exact.
+
+\phantomsection\label{n:35}Let $Z_0$ be the set of simple summands of $P$, \phantomsection\label{n:36}$\cK$ the fusion subcategory which they generate and
+\phantomsection\label{n:37}$\cX$ the set of characters with $\chi(c)=d_c$ for all $c\in Z_0$. \Cref{fig:walk} shows $\cK$ for the Ising
+category.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_walk.tex}
+\caption{Multiplication by the summands $\sigma\bar\sigma$ (solid) and $\psi\bar\psi$ (dashed) of $P$ on the simple
+objects of the centre of the Ising category, with their dimensions; loops are not drawn. The shaded objects
+form $\cK$: the faces of a square cannot fuse to any other.}\label{fig:walk}
+\end{figure}
+
+\begin{lemma}\label{lem:theta}
+If $\chi\in\cX$ then $\chi(c)=d_c$ for all simple $c\in\cK$. \phantomsection\label{n:38}There is $\theta<1$ with
+$|\chi(e^{-\beta h_f})|\le\theta\,d(e^{-\beta h_f})$ for all faces $f$ and all $\chi\notin\cX$.
+\end{lemma}
+\begin{proof}
+If $\chi(c)=d_c$ and $\chi(c')=d_{c'}$ then $\sum_eN_{cc'}^e\chi(e)=d_cd_{c'}=\sum_eN_{cc'}^ed_e$, and since
+$|\chi(e)|\le d_e$ this forces $\chi(e)=d_e$ whenever $N_{cc'}^e>0$. For the second statement,
+$\chi(e^{-\beta h_f})=\sum_{c\in Z_0}t_c\chi(c)$ where $t_c$ is the trace of $e^{-\beta h_f}$ on $\Hom_\cZ(c,P)$, so
+$t_c\ge e^{-|\beta|\,\|h_f\|}$. If $\chi\notin\cX$ there is $c\in Z_0$ with $\chi(c)\ne d_c$, and then
+$|t_{\one}+t_c\chi(c)|<t_{\one}+t_cd_c$. As the numbers $t_c$ stay in a compact interval away from zero and there are
+finitely many characters, the gap is uniform.
+\end{proof}
+
+\begin{proposition}\label{prop:forget}
+\phantomsection\label{n:46}Let $R_1\subset R^\circ$ and let $M$ be the number of faces of $R$ outside $R_1$. \phantomsection\label{n:39}For $b$ with $V_b\ne0$ let
+$\rho_b(f)=\Tr_{V_b}(e^{-\beta H_R}f)/\Tr_{V_b}(e^{-\beta H_R})$. \phantomsection\label{n:40}Let $\mu=\sum_{\chi\in\cX}n_\chi^{-1}$.
+If $\theta^M<\mu$ then for all $a\in S_{R_1}$
+\[
+  \big|\rho_b(a)-\omega_\beta(a)\big|\le\frac{2\,\theta^M}{\mu-\theta^M}\,\|a\| .
+\]
+\end{proposition}
+\begin{proof}
+Put $H_1=H_{R_1}$ and $q(a)=\qtr(e^{-\beta H_1}a)$, so that $\omega_\beta(a)=q(a)/q(1)$. By \cref{lem:nest},
+\eqref{eq:fourier} and multiplicativity,
+\[
+  \Tr_{V_b}\big(e^{-\beta H_R}a\big)=\sum_\chi\frac{\overline{\chi(b)}}{n_\chi}\,\chi\big(e^{-\beta H_1}a\big)\,\chi(g).
+\]
+All summands of the powers of $P$ lie in $\cK$, so $b\in\cK$. Hence for $\chi\in\cX$, by \cref{lem:theta},
+$\chi(b)=d_b$, $\chi(e^{-\beta H_1}a)=q(a)$ and $\chi(g)=d(g)$. For $\chi\notin\cX$ we have $|\chi(g)|\le\theta^Md(g)$,
+$|\chi(b)|\le d_b$, and $|\chi(e^{-\beta H_1}a)|\le\|a\|\,q(1)$ because $e^{-\beta H_1}$ is positive. By
+\eqref{eq:orth} with $b=c=\one$ the numbers $n_\chi^{-1}$ add up to one. So
+\[
+  \Tr_{V_b}\big(e^{-\beta H_R}a\big)=d_b\,d(g)\,\big(\mu\,q(a)+\varepsilon(a)\big),\qquad
+  |\varepsilon(a)|\le\theta^M\|a\|\,q(1).
+\]
+Therefore $\rho_b(a)-\omega_\beta(a)=\big(\varepsilon(a)-\omega_\beta(a)\,\varepsilon(1)\big)/\big(\mu q(1)+\varepsilon(1)\big)$,
+and the bound follows.
+\end{proof}
+
+\Cref{fig:sector,fig:bound} take $a=B_f$ for a face $f$ and $\beta=1$. By \eqref{eq:fourier} the number
+$\rho_b(B_f)$ then depends only on the number of faces of $R$, and it approaches $\omega_\beta(B_f)$ for every
+charge $b$.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_sector.tex}
+\caption{The Ising category, $\beta=1$: the values $\rho_b(B_f)$ for the charges $b\in\cK$ against the number $N$ of
+faces of $R$. The dashed line is $\omega_\beta(B_f)=e/(e+3)$.}\label{fig:sector}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_bound.tex}
+\caption{$\beta=1$: the largest value of $|\rho_b(B_f)-\omega_\beta(B_f)|$ over the charges (dots) and the bound
+$2\theta^M/(\mu-\theta^M)$ of \cref{prop:forget} with $R_1$ the face $f$ (lines), against the number $M$ of
+other faces. The lines start where $\theta^M<\mu$.}\label{fig:bound}
+\end{figure}
+
+\begin{proof}[Proof of uniqueness in \cref{thm:main}]
+\phantomsection\label{n:53}Let $\omega$ be a $\beta$-KMS state, $R_1$ a square, $a\in S_{R_1}$ and $R$ a much larger square. By
+\cref{lem:local,lem:outside} the algebra $S_R$ is invariant under $\alpha_t$, which acts on it as $e^{itH_R}\cdot e^{-itH_R}$. So
+the restriction of $\omega$ to $S_R=\bigoplus_bB(V_b)$ is a KMS state for this dynamics, that is, a convex combination
+$\sum_bc_b\rho_b$. By \cref{prop:forget}, $|\omega(a)-\omega_\beta(a)|$ is at most $2\theta^M\|a\|/(\mu-\theta^M)$,
+and $M\to\infty$. Every local operator lies in some $S_{R_1}$.
+\end{proof}
+
+\section{What the state looks like}\label{sec:looks}
+\subsection{The charge on the boundary}\label{sec:charge}
+\phantomsection\label{n:41}Let $z_b\in S_R$ be the projection onto $M_b\otimes V_b$.
+
+\begin{proposition}\label{prop:charge}
+As the square $R$ grows, $\omega_\beta(z_b)$ tends to $d_b^2/\dim\cK$ for $b\in\cK$ and is zero for $b\notin\cK$,
+where \phantomsection\label{n:42}$\dim\cK=\sum_{b\in\cK}d_b^2$. The rate is $O(\theta^N)$.
+\end{proposition}
+\begin{proof}
+The projection $z_b$ lies in $S_R$, where $\omega_\beta$ agrees with $\omega_R$, so by the definition of
+$\qtr$ we have $\omega_\beta(z_b)=d_b\Tr_{V_b}(e^{-\beta H_R})/\qtr(e^{-\beta H_R})$. It
+vanishes unless $V_b\ne0$, hence unless $b\in\cK$. Apply \eqref{eq:fourier} to $e^{-\beta H_R}$ and divide by
+$d(e^{-\beta H_R})$: the characters of $\cX$ give $\mu d_b$ and the others $O(\theta^N)$. So
+$\omega_\beta(z_b)=\mu d_b^2+O(\theta^N)$ for $b\in\cK$. Every $b\in\cK$ is a summand of some power of $P$, and the
+probabilities add up to one, so $\mu=1/\dim\cK$.
+\end{proof}
+
+The limit does not depend on $\beta$ or on the couplings. At every finite temperature a large square shows the charges
+which it shows at infinite temperature, although for large $\beta$ its faces are almost all in their ground state.
+
+\subsection{Examples}\label{sec:examples}
+\phantomsection\label{n:47}Below $\one$ and $\tau$ are the simple objects of the Fibonacci category, $\one,\sigma,\psi$ those of the Ising
+category, and in $\cC\boxtimes\cC^{\rm rev}$ we write $a\bar b$ for $a\boxtimes b$. \phantomsection\label{n:48}$\mathrm{Vec}_G$ is the category
+of $G$-graded vector spaces and $\mathrm{Rep}(G)$ that of representations of $G$.
+
+For the Levin--Wen Hamiltonian one can take $\theta$ to be the largest of $|\chi(W)|/d(W)$ over $\chi\notin\cX$, where
+\phantomsection\label{n:43}$W=e^\beta\,\one+(P-\one)$ in $K_0$. For $\cC=\mathrm{Vec}_G$, the quantum double model of a finite group $G$
+with the flatness constraints imposed, the excitations of a face are the charges, $\cK=\mathrm{Rep}(G)$, the limit
+in \cref{prop:charge} is the Plancherel measure $d_\pi^2/|G|$, and
+$\theta=|e^\beta-1|/(e^\beta-1+|G|)$. For the toric code this is $|\tanh(\beta/2)|$, and the probability of an even
+number of excitations in $R$ is $(1+\tanh^N(\beta/2))/2$. For the Fibonacci category $\cZ=\cC\boxtimes\cC^{\rm rev}$,
+$\cK=\cZ$, and with the golden ratio \phantomsection\label{n:44}$\varphi$
+\[
+  \theta=\frac{\max\big(|e^\beta-1|,\;e^\beta+\varphi^{-2}\big)}{e^\beta+\varphi^2}.
+\]
+For the Ising category $\cZ$ has nine simple objects, $\cK$ consists of $\one$, $\psi$, $\bar\psi$, $\psi\bar\psi$ and
+$\sigma\bar\sigma$ and has dimension $8$, and $\theta=(e^\beta+1)/(e^\beta+3)$. These cases are shown in
+\cref{fig:theta,fig:fib,fig:ising,fig:decay}.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_theta.tex}
+\caption{The rate $\theta$ for the Levin--Wen Hamiltonian.}\label{fig:theta}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_charge_fib.tex}
+\caption{Fibonacci, $\beta=2$: the law of the charge of a square against its number of faces (dots), and the limits
+$d_b^2/\dim\cK$ (dashed lines).}\label{fig:fib}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_charge_ising.tex}
+\caption{The same for the Ising category, where $\cK$ is a proper part of $\cZ$.}\label{fig:ising}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_decay.tex}
+\caption{Fibonacci: the largest difference between the law of the charge and its limit, on a logarithmic scale.}
+\label{fig:decay}
+\end{figure}
+
+\subsection{How large a square has to be}\label{sec:length}
+As $\beta\to\infty$ one has $1-\theta\asymp e^{-\beta}$, so the boundary of a square forgets its charge once the square
+has about $e^\beta$ faces. By \cref{cor:flux} a face is excited with probability close to $(D^2-1)e^{-\beta}$, so this is
+the size at which a square typically contains a few excitations (\cref{fig:area,fig:sample}). At zero
+temperature the picture changes: besides the state without excitations there are ground states with a single anyon,
+which no local operator removes \cite{CNN18,BK25}.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_area.tex}
+\caption{The number of faces after which the law of the charge is within $10^{-2}$ of its limit.}\label{fig:area}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_sample.tex}
+\caption{Samples of the excitations in a square of $28\times28$ faces for the Ising category: $\sigma\bar\sigma$ in
+orange, $\psi\bar\psi$ in blue. By \cref{thm:main} the faces are independent.}\label{fig:sample}
+\end{figure}
+
+\section*{Open problems}
+\begin{enumerate}
+\item In the model of \cite{BK25} the two ends of an edge have their own labels, and agreement is favoured by an energy
+but not imposed. For the model of a finite group all the KMS states are determined in \cite{Shm26b}: for some weights
+of that energy there are two at one temperature. Which weights leave a single state at every temperature for the
+Fibonacci category? The proof above stops because a disagreeing edge does not belong to a single face, so the space of
+a square is no longer a space of string nets on a disc with holes.
+\item Is the KMS state still unique at every temperature after a small local perturbation which does not commute with
+the plaquette terms? The proof writes $e^{-\beta H_{R'}}$ as $e^{-\beta H_R}\otimes g$; a perturbation couples the two
+factors across the boundary of $R$.
+\item Which Walker--Wang models \cite{WW12} have exactly one KMS state at every temperature? In three dimensions
+topological order can survive at positive temperature \cite{CC08}. There the excitations include lines, which obey
+closedness constraints, and the operators commuting with the boundary are not a tensor power.
+\item Is there a similar formula for the equilibrium states of Levin--Wen models on other surfaces with boundary, when
+the boundary carries terms of its own? Plaquette terms which touch the boundary do not lie in
+$\End_\cZ(P^{\otimes N})$.
+\item How fast does the Davies evolution bring the charge of a square of $N$ faces to the law of \cref{prop:charge}? The
+proof computes traces and uses no evolution.
+\end{enumerate}
+
+\section*{Code and data availability}
+The program which checks, for the Fibonacci category on a patch of two hexagons with all its 256 boundary labellings,
+that the plaquette operators are commuting projections and that their traces agree with the decomposition into charges,
+and the program which draws the figures with numbers, with the random seed of \cref{fig:sample}, are with the source
+files and the compiled paper at \url{https://github.com/yspennstate/string-net-thermal-uniqueness}. Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude
+(Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent
+memory in which agents record claims, proofs, failed attempts and methods, described
+in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems.  Claude Sonnet 5.6 (Anthropic) produced the statements, proofs, programs, figures and text of this paper under the author's direction. Another instance of Claude Sonnet 5.6 checked the proofs. The Hamiltonians are those of Levin and Wen \cite{LW05}, in the form of Bols and Kj{\ae}r \cite{BK25};
+the proofs rest on the theorems of Kirillov on string nets with boundary, of Balsam and Kirillov on the Turaev--Viro
+theory and of M\"uger on the Drinfeld centre; and the method of comparing a region with its boundary is that of Cha,
+Naaijkens and Nachtergaele. The statements presented as new are \cref{thm:main} and its consequences. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem[AFH07]{AFH07} R.~Alicki, M.~Fannes and M.~Horodecki, A statistical mechanics view on Kitaev's proposal for
+quantum memories, \emph{J.~Phys.~A} \textbf{40} (2007), 6451--6467. \url{https://doi.org/10.1088/1751-8113/40/24/012}
+\bibitem[BalK10]{BalK10} A.~Kirillov Jr.\ and B.~Balsam, Turaev--Viro invariants as an extended TQFT, 2010,
+arXiv:1004.1533.
+\bibitem[BK25]{BK25} A.~Bols and B.~Kj{\ae}r, Sector theory of Levin--Wen models I: classification of anyon
+sectors, \emph{Comm.~Math.~Phys.} \textbf{408} (2026), article 10, arXiv:2511.21521; statement numbers are those of version 3 on arXiv.
+\url{https://doi.org/10.1007/s00220-026-05774-3}
+\bibitem[BR97]{BR97} O.~Bratteli and D.~W.~Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics 2},
+2nd ed., Springer, 1997.
+\bibitem[CC08]{CC08} C.~Castelnovo and C.~Chamon, Topological order in a three-dimensional toric code at finite
+temperature, \emph{Phys.~Rev.~B} \textbf{78} (2008), 155120. \url{https://doi.org/10.1103/PhysRevB.78.155120}
+\bibitem[CNN18]{CNN18} M.~Cha, P.~Naaijkens and B.~Nachtergaele, The complete set of infinite volume ground states
+for Kitaev's abelian quantum double models, \emph{Comm.~Math.~Phys.} \textbf{357} (2018), 125--157.
+\url{https://doi.org/10.1007/s00220-017-2989-4}
+\bibitem[DPR91]{DPR} R.~Dijkgraaf, V.~Pasquier and P.~Roche, Quasi Hopf algebras, group cohomology and orbifold models,
+\emph{Nuclear Phys.~B Proc.~Suppl.} \textbf{18B} (1991), 60--72.
+\url{https://doi.org/10.1016/0920-5632(91)90123-V}
+\bibitem[Has11]{Has11} M.~B.~Hastings, Topological order at nonzero temperature, \emph{Phys.~Rev.~Lett.}
+\textbf{107} (2011), 210501. \url{https://doi.org/10.1103/PhysRevLett.107.210501}
+\bibitem[JNPW23]{JNPW23} C.~Jones, P.~Naaijkens, D.~Penneys and D.~Wallick, with an appendix by M.~Izumi,
+Local topological order and boundary algebras, \emph{Forum Math.~Sigma} \textbf{13} (2025), e135, arXiv:2307.12552. \url{https://doi.org/10.1017/fms.2025.16}
+\bibitem[Kir11]{Kir11} A.~Kirillov Jr., String-net model of Turaev--Viro invariants, 2011, arXiv:1106.6033.
+\bibitem[LPP23]{LPP23} A.~Lucia, D.~P\'erez-Garc\'ia and A.~P\'erez-Hern\'andez, Thermalization in Kitaev's quantum
+double models via tensor network techniques, \emph{Forum Math.~Sigma} \textbf{11} (2023), e107.
+\url{https://doi.org/10.1017/fms.2023.98}
+\bibitem[LW05]{LW05} M.~A.~Levin and X.-G.~Wen, String-net condensation: a physical mechanism for topological
+phases, \emph{Phys.~Rev.~B} \textbf{71} (2005), 045110. \url{https://doi.org/10.1103/PhysRevB.71.045110}
+\bibitem[Mug03]{Mug03} M.~M\"uger, From subfactors to categories and topology II: the quantum double of tensor
+categories and subfactors, \emph{J.~Pure Appl.~Algebra} \textbf{180} (2003), 159--219.
+\url{https://doi.org/10.1016/S0022-4049(02)00248-7}
+\bibitem[PP26]{PP26} D.~Polo Ojito and E.~Prodan, The full set of KMS-states for abelian Kitaev models,
+2026. \url{https://arxiv.org/abs/2603.27436}
+\bibitem[RFSV24]{RFSV24} A.~Ritz-Zwilling, J.-N.~Fuchs, S.~H.~Simon and J.~Vidal, Finite-temperature properties of
+string-net models, \emph{Phys.~Rev.~B} \textbf{110} (2024), 155147.
+\url{https://doi.org/10.1103/PhysRevB.110.155147}
+\bibitem[Shm26a]{Shm26a} Y.~Shmalo, \emph{Equilibrium states of Kitaev's quantum double models: uniqueness and anyon
+statistics}, 2026. \url{https://doi.org/10.5281/zenodo.25620987}
+\bibitem[Shm26b]{Shm26b} Y.~Shmalo, \emph{Thermal states of string-net models and the Ising model}, 2026.
+\url{https://github.com/yspennstate/string-net-thermal-states}
+\bibitem[Vid22]{Vid22} J.~Vidal, Partition function of the Levin--Wen model, \emph{Phys.~Rev.~B} \textbf{105} (2022),
+L041110. \url{https://doi.org/10.1103/PhysRevB.105.L041110}
+\bibitem[WW12]{WW12} K.~Walker and Z.~Wang, (3+1)-TQFTs and topological insulators, \emph{Front.~Phys.} \textbf{7}
+(2012), 150--159. \url{https://doi.org/10.1007/s11467-011-0194-z}
+\bibitem[MB1]{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+The third column lists the sections in which a symbol is used, the last one the page where it is defined.
+Letters which are used in one proof only are introduced there.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}l@{}}
+\toprule
+symbol & meaning & used in sections & defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\cC$ & unitary fusion category & \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:0]{p.~\pageref*{n:0}}\\
+$\Irr\cC$, $\Irr\cZ$ & representatives of the simple objects & \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:1]{p.~\pageref*{n:1}}\\
+$d_s$, $d_b$ & dimensions of simple objects & \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:2]{p.~\pageref*{n:2}}\\
+$D^2$ & sum of the $d_s^2$ & \ref{sec:model}, \ref{sec:centre}, \ref{sec:looks} & \hyperref[n:3]{p.~\pageref*{n:3}}\\
+$\partial R$ & edges with one end in $R$ & \ref{sec:model}, \ref{sec:centre} & \hyperref[n:4]{p.~\pageref*{n:4}}\\
+$s_1,\dots,s_4$, $\xi$ & edge labels at a vertex and a vector of its local space & \ref{sec:model} & \hyperref[n:vx]{p.~\pageref*{n:vx}}\\
+$\cH_R(x)$ & space of $R$ with boundary labels $x$ & \ref{sec:model}, \ref{sec:centre} & \hyperref[n:5]{p.~\pageref*{n:5}}\\
+$r$ & the sum $\sum_ud_uu$ in the fusion ring & \ref{sec:model} & \hyperref[n:49]{p.~\pageref*{n:49}}\\
+$S$, $m_S(x,y)$ & a finite set of vertices around $R$; the number of states outside $R$ & \ref{sec:model} & \hyperref[n:50]{p.~\pageref*{n:50}}\\
+$\cA_R$ & observables of $R$ & \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique} & \hyperref[n:6]{p.~\pageref*{n:6}}\\
+$\cA$ & quasi-local algebra & \ref{sec:model}, \ref{sec:exist} & \hyperref[n:7]{p.~\pageref*{n:7}}\\
+$d_x$ & product of the dimensions of the boundary labels & \ref{sec:model}, \ref{sec:centre} & \hyperref[n:8]{p.~\pageref*{n:8}}\\
+$\tr$ & tracial state & \ref{sec:intro}, \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:looks} & \hyperref[n:9]{p.~\pageref*{n:9}}\\
+$R$, $R'$, $R_1$ & squares & \ref{sec:intro}, \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:10]{p.~\pageref*{n:10}}\\
+$n$, $N$, $N'$, $M$ & side and numbers of faces & \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:11]{p.~\pageref*{n:11}}\\
+$R^\circ$ & interior of $R$ & \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique} & \hyperref[n:12]{p.~\pageref*{n:12}}\\
+$B_f^s$ & operator of the loop labelled $s$ in the face $f$ & \ref{sec:model}, \ref{sec:centre} & \hyperref[n:13]{p.~\pageref*{n:13}}\\
+$h_f$ & plaquette term & \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique} & \hyperref[n:14]{p.~\pageref*{n:14}}\\
+$B_f$ & Levin--Wen projection & \ref{sec:model}, \ref{sec:exist}, \ref{sec:looks} & \hyperref[n:15]{p.~\pageref*{n:15}}\\
+$H_R$ & sum of the plaquette terms in $R$ & \ref{sec:intro}, \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:16]{p.~\pageref*{n:16}}\\
+$\alpha_t$ & dynamics & \ref{sec:model}, \ref{sec:exist}, \ref{sec:unique} & \hyperref[n:17]{p.~\pageref*{n:17}}\\
+$\beta$, KMS & inverse temperature; Kubo--Martin--Schwinger condition & \ref{sec:intro}, \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:18]{p.~\pageref*{n:18}}\\
+$\omega_\beta$, $\omega_R$ & the KMS state and its expression in a square & \ref{sec:intro}, \ref{sec:model}, \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:19]{p.~\pageref*{n:19}}\\
+$T$ & a finite set of faces & \ref{sec:model} & \hyperref[n:51]{p.~\pageref*{n:51}}\\
+$\cZ$ & Drinfeld centre of $\cC$ & \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:20]{p.~\pageref*{n:20}}\\
+$F$ & forgetful functor $\cZ\to\cC$ & \ref{sec:centre} & \hyperref[n:21]{p.~\pageref*{n:21}}\\
+$I$ & adjoint of $F$ & \ref{sec:centre} & \hyperref[n:22]{p.~\pageref*{n:22}}\\
+$P$ & the object $I(\one)$ & \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:23]{p.~\pageref*{n:23}}\\
+$x_\otimes$ & tensor product of the boundary labels & \ref{sec:centre} & \hyperref[n:24]{p.~\pageref*{n:24}}\\
+$b$ & the charge on the boundary of a square & \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:52]{p.~\pageref*{n:52}}\\
+$S_R$ & the algebra $\End_\cZ(P^{\otimes N})$ & \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:25]{p.~\pageref*{n:25}}\\
+$\cT$ & action of the boundary & \ref{sec:centre} & \hyperref[n:26]{p.~\pageref*{n:26}}\\
+$M_b$, $V_b$ & boundary and bulk spaces of the charge $b$ & \ref{sec:centre}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:27]{p.~\pageref*{n:27}}\\
+$g$ & Boltzmann factor of the faces between two squares & \ref{sec:centre}, \ref{sec:exist}, \ref{sec:unique} & \hyperref[n:29]{p.~\pageref*{n:29}}\\
+$\qtr$ & trace of $\cZ$ & \ref{sec:centre}, \ref{sec:exist}, \ref{sec:looks} & \hyperref[n:30]{p.~\pageref*{n:30}}\\
+$K_0$ & fusion ring of $\cZ$ & \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:31]{p.~\pageref*{n:31}}\\
+$\chi$, $n_\chi$ & character and the sum of its squared moduli & \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:32]{p.~\pageref*{n:32}}\\
+$d$ & the character given by the dimensions & \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:33]{p.~\pageref*{n:33}}\\
+$\chi(f)$ & value of a character on a morphism & \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:34]{p.~\pageref*{n:34}}\\
+$Z_0$ & simple summands of $P$ & \ref{sec:unique} & \hyperref[n:35]{p.~\pageref*{n:35}}\\
+$\cK$ & fusion subcategory generated by $Z_0$ & \ref{sec:intro}, \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:36]{p.~\pageref*{n:36}}\\
+$\cX$ & characters equal to $d$ on $Z_0$ & \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:37]{p.~\pageref*{n:37}}\\
+$\theta$ & rate of forgetting & \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:38]{p.~\pageref*{n:38}}\\
+$\rho_b$ & Gibbs state of the charge $b$ & \ref{sec:unique} & \hyperref[n:39]{p.~\pageref*{n:39}}\\
+$\omega$ & an arbitrary KMS state in the uniqueness proof & \ref{sec:unique} & \hyperref[n:53]{p.~\pageref*{n:53}}\\
+$\mu$ & sum of $1/n_\chi$ over $\cX$ & \ref{sec:unique}, \ref{sec:looks} & \hyperref[n:40]{p.~\pageref*{n:40}}\\
+$R_1$, $H_1$, $q(a)$ & inner square, its Hamiltonian, $\qtr(e^{-\beta H_1}a)$ & \ref{sec:unique} & \hyperref[n:46]{p.~\pageref*{n:46}}\\
+$z_b$ & projection onto the charge $b$ & \ref{sec:looks} & \hyperref[n:41]{p.~\pageref*{n:41}}\\
+$\dim\cK$ & sum of the $d_b^2$ over $\cK$ & \ref{sec:intro}, \ref{sec:looks} & \hyperref[n:42]{p.~\pageref*{n:42}}\\
+$W$ & Boltzmann weight of one face in the fusion ring & \ref{sec:looks} & \hyperref[n:43]{p.~\pageref*{n:43}}\\
+$\varphi$ & golden ratio & \ref{sec:looks} & \hyperref[n:44]{p.~\pageref*{n:44}}\\
+$\one$, $\tau$, $\sigma$, $\psi$, $a\bar b$ & simple objects in the examples & \ref{sec:looks} & \hyperref[n:47]{p.~\pageref*{n:47}}\\
+$\mathrm{Vec}_G$, $\mathrm{Rep}(G)$ & graded vector spaces and representations of a finite group $G$; in $\mathrm{Vec}_G^\omega$, $\omega$ is a $3$-cocycle & \ref{sec:looks} & \hyperref[n:48]{p.~\pageref*{n:48}}\\
+\bottomrule
+\end{longtable}}
+\end{document}

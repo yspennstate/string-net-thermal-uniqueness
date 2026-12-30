@@ -1,0 +1,32 @@
+\begin{tikzpicture}[scale=0.95]
+\node[circle,draw,fill=blue!12,minimum size=9mm,inner sep=1pt] (n0) at (0.00,0.00) {$\sigma\bar\sigma$};
+\node at (0.00,0.72) {\scriptsize $2$};
+\node[circle,draw,fill=blue!12,minimum size=9mm,inner sep=1pt] (n1) at (-2.30,1.50) {$\mathbf1$};
+\node at (-2.30,2.22) {\scriptsize $1$};
+\node[circle,draw,fill=blue!12,minimum size=9mm,inner sep=1pt] (n2) at (-2.30,-1.50) {$\psi\bar\psi$};
+\node at (-2.30,-2.22) {\scriptsize $1$};
+\node[circle,draw,fill=blue!12,minimum size=9mm,inner sep=1pt] (n3) at (2.30,1.50) {$\psi$};
+\node at (2.30,2.22) {\scriptsize $1$};
+\node[circle,draw,fill=blue!12,minimum size=9mm,inner sep=1pt] (n4) at (2.30,-1.50) {$\bar\psi$};
+\node at (2.30,-2.22) {\scriptsize $1$};
+\node[circle,draw,fill=white,minimum size=9mm,inner sep=1pt] (n5) at (4.90,1.50) {$\bar\sigma$};
+\node at (4.90,2.22) {\scriptsize $\sqrt2$};
+\node[circle,draw,fill=white,minimum size=9mm,inner sep=1pt] (n6) at (4.90,-1.50) {$\psi\bar\sigma$};
+\node at (4.90,-2.22) {\scriptsize $\sqrt2$};
+\node[circle,draw,fill=white,minimum size=9mm,inner sep=1pt] (n7) at (7.60,1.50) {$\sigma$};
+\node at (7.60,2.22) {\scriptsize $\sqrt2$};
+\node[circle,draw,fill=white,minimum size=9mm,inner sep=1pt] (n8) at (7.60,-1.50) {$\sigma\bar\psi$};
+\node at (7.60,-2.22) {\scriptsize $\sqrt2$};
+\draw[thick] (n0) to (n1);
+\draw[thick] (n0) to (n4);
+\draw[thick] (n0) to (n3);
+\draw[thick] (n0) to (n2);
+\draw[thick] (n5) to (n7);
+\draw[thick] (n5) to (n8);
+\draw[thick] (n6) to (n7);
+\draw[thick] (n6) to (n8);
+\draw[thick,dashed] (n1) to[bend left=18] (n2);
+\draw[thick,dashed] (n3) to[bend left=18] (n4);
+\draw[thick,dashed] (n5) to[bend left=18] (n6);
+\draw[thick,dashed] (n7) to[bend left=18] (n8);
+\end{tikzpicture}
